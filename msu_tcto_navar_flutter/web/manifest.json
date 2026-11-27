@@ -1,0 +1,35 @@
+{
+  "name": "NavAR \u2014 MSU-TCTO",
+  "short_name": "NavAR",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#620C3B",
+  "theme_color": "#720044",
+  "description": "MSU-TCTO campus wayfinding and AR navigation.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

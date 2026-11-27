@@ -1,0 +1,16 @@
+group = 'edu.msutcto.campus_ar'
+version = '0.1.0'
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+android {
+    namespace 'edu.msutcto.campus_ar'
+    compileSdk 36
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+repositories { google(); mavenCentral() }
+dependencies { implementation 'com.google.ar:core:1.52.0' }

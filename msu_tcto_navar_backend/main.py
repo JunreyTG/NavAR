@@ -1,0 +1,32 @@
+from contextlib import asynccontextmanager
+from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
+from app.config import APP_NAME, CORS_ORIGINS
+from app.database import get_db
+from app.models import POI, WalkwayNode, WalkwayEdge
+from app.seed import seed_database
+from app.routers import pois, routing, admin
+from fastapi.staticfiles import StaticFiles
+from app.static import STATIC_DIR
+
+@asynccontextmanager
+async def lifespan(app):
+    seed_database()
+    yield
+
+app = FastAPI(title=APP_NAME, lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials='*' not in CORS_ORIGINS, allow_methods=['*'], allow_headers=['*'])
+app.include_router(pois.router)
+app.include_router(routing.router)
+app.include_router(admin.router)
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+@app.get('/')
+def health_check(db: Session = Depends(get_db)):
+    return {'status': 'online', 'app': APP_NAME, 'poi_count': db.query(POI).count(), 'walkway_node_count': db.query(WalkwayNode).count(), 'walkway_edge_count': db.query(WalkwayEdge).count()}
+
+if __name__ == '__main__':
+    import os
+    import uvicorn
+    uvicorn.run('main:app', host=os.getenv('HOST', '0.0.0.0'), port=int(os.getenv('PORT', 8000)))

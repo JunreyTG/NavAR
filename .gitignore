@@ -1,0 +1,21 @@
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Backend runtime data
+/msu_tcto_navar_backend/campus_data.db
+/msu_tcto_navar_backend/campus_data.db-*
+/msu_tcto_navar_backend/static/uploads/
+*.log
+*.pid

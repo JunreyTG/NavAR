@@ -1,0 +1,17 @@
+name: campus_ar
+description: Native campus waypoint ARCore and ARKit rendering.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: edu.msutcto.campus_ar
+        pluginClass: CampusArPlugin
+      ios:
+        pluginClass: CampusArPlugin

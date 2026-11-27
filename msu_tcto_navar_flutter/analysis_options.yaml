@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+
+# Upstream vendored plugin is retained unchanged except for build configuration.
+analyzer:
+  exclude:
+    - plugins/flutter_compass/**
+
+linter:
+  rules:
+    prefer_single_quotes: true

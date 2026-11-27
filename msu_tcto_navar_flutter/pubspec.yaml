@@ -1,0 +1,38 @@
+name: msu_tcto_navar_flutter
+description: MSU-TCTO NavAR Campus Wayfinding and Navigation App.
+publish_to: 'none'
+version: 1.0.12+13
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.3.2
+  latlong2: ^0.9.1
+  geolocator: ^13.0.2
+  flutter_compass:
+    path: plugins/flutter_compass
+  camera: ^0.11.0+2
+  permission_handler: ^11.3.1
+  campus_ar:
+    path: plugins/campus_ar
+  dio: ^5.7.0
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/buildings/
+    - assets/models/camera_arrow_3d.gltf
+    - assets/models/arrow_3d.gltf
+    - assets/models/location_pin_3d.gltf
+    - assets/msu_map.png
+    - assets/gallery/
+    - assets/brand/
